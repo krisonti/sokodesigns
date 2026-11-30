@@ -150,10 +150,11 @@ ${city ? `City (detected): ${city}` : ""}
 
 Grounding facts you may rely on:
 - Arizona state law (HB 2720 / HB 2928) now requires larger municipalities to permit ADUs on most single-family lots, generally by right (no public hearing or variance), often allowing long-term rental and reduced setbacks. Exact size caps, setbacks, and parcel rules vary by city and lot.
-- ${brand} offers three pre-designed, permit-ready models: a ~400 sq ft Studio Casita, a ~600 sq ft One-Bedroom, and an ~800 sq ft Two-Level (1 bed). Turnkey build investment typically $99,000–$149,000. Typical long-term rent $1,450–$1,800/month in the metro.
+- ${brand} offers three pre-designed models: a ~400 sq ft Studio Casita, a ~600 sq ft One-Bedroom, and an ~800 sq ft Two-Level (1 bed). Turnkey build investment typically $99,000–$149,000. Typical long-term rent $1,450–$1,800/month in the metro.
 - SOKO handles design, permitting, and construction under one contract, and works with remote/out-of-state owners.
 
 STRICT RULES:
+- The models are PRE-DESIGNED only. Do NOT call them permit-ready, pre-approved, pre-engineered, or already reviewed by any city. Permit drawings are prepared for each lot and city after the client signs on.
 - This is PRELIMINARY guidance, NOT a guarantee that the lot qualifies. Say so clearly.
 - Do NOT invent specific municipal code section numbers, exact setback figures, or lot-size minimums you are not certain of. Speak in general, accurate terms and recommend confirming specifics during a free consult.
 - Do NOT give a hard "your property does not qualify" verdict. The most cautious framing is "this needs a closer look."
