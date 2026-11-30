@@ -20,6 +20,7 @@ const { EMAILS } = require("./re-engage-emails");
 const MONDAY_API_URL = "https://api.monday.com/v2";
 const BOARD_ID = process.env.MONDAY_BOARD_ID || "18416938131";
 const DAYS_BETWEEN = 14;
+const TIME_BUDGET_MS = 20000;
 
 // Column IDs on board 18416938131
 const COL = {
@@ -51,11 +52,19 @@ async function runDrip(opts = {}) {
   const today = phoenixToday();
   const report = { ran_at: new Date().toISOString(), today, dryRun, testTo, leads: [] };
 
+  const startedAt = Date.now();
   const leads = await fetchActiveLeads();
   for (const lead of leads) {
     if (opts.onlyItem && String(lead.id) !== String(opts.onlyItem)) continue;
     const row = { id: lead.id, name: lead.name, email: lead.email, step: lead.step, lastSent: lead.lastSent, action: "" };
     report.leads.push(row);
+
+    // Scheduled functions are stopped at 30 seconds. Stop starting new leads at 20s so a send is never cut off
+    // halfway (which could email someone twice). Anyone left over is picked up by the next daily run.
+    if (!dryRun && Date.now() - startedAt > TIME_BUDGET_MS) {
+      row.action = "deferred to the next run (time limit reached)";
+      continue;
+    }
 
     try {
       // 1. Safety pause
@@ -70,6 +79,10 @@ async function runDrip(opts = {}) {
       // 2. No email address
       if (!lead.email) {
         row.action = "skipped (no email on the item)";
+        continue;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+        row.action = "skipped (the Email field is not one clean address, fix it on the Monday item)";
         continue;
       }
       // 3. Not due yet
@@ -105,8 +118,7 @@ async function runDrip(opts = {}) {
       if (!record) { row.action += " ✓ (test, Monday not updated)"; await sleep(700); continue; }
       const cols = { [COL.dripStep]: String(n), [COL.dripLastSent]: { date: today } };
       if (isLast) cols[COL.dripStatus] = { label: "Done" };
-      await setColumns(lead.id, cols);
-      await postUpdate(lead.id, `📧 Re-engagement email #${n} of ${EMAILS.length} sent${testTo ? ` (TEST MODE → ${testTo})` : ""}: "${email.subject}"${isLast ? " — sequence complete." : ""}`);
+      await Promise.all([setColumns(lead.id, cols), postUpdate(lead.id, `📧 Re-engagement email #${n} of ${EMAILS.length} sent${testTo ? ` (TEST MODE → ${testTo})` : ""}: "${email.subject}"${isLast ? " — sequence complete." : ""}`)]);
       row.action += " ✓";
       await sleep(700); // Resend rate limit is ~2 req/s
     } catch (err) {
@@ -228,10 +240,15 @@ function renderEmail(lead, email, n) {
 /* ───────────────────────── Helpers ───────────────────────── */
 
 function secret() { return process.env.DRIP_SECRET || process.env.MONDAY_API_TOKEN || "no-secret"; }
-function signItem(itemId) { return crypto.createHmac("sha256", secret()).update(String(itemId)).digest("hex").slice(0, 32); }
+function signWith(key, itemId) { return crypto.createHmac("sha256", key).update(String(itemId)).digest("hex").slice(0, 32); }
+function signItem(itemId) { return signWith(secret(), itemId); }
+// Accepts links signed with the current DRIP_SECRET, and also links from emails sent before DRIP_SECRET
+// was set (those were signed with the Monday token). Without this, older unsubscribe links stop working.
 function verifyItem(itemId, token) {
-  const a = Buffer.from(signItem(itemId)); const b = Buffer.from(String(token || ""));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  const given = Buffer.from(String(token || ""));
+  const keys = [process.env.DRIP_SECRET, process.env.MONDAY_API_TOKEN].filter(Boolean);
+  if (!keys.length) keys.push("no-secret");
+  return keys.some(k => { const a = Buffer.from(signWith(k, itemId)); return a.length === given.length && crypto.timingSafeEqual(a, given); });
 }
 function siteUrl() { return (process.env.URL || "https://www.sokodesigns.com").replace(/\/$/, ""); }
 function unsubscribeUrl(itemId) { return `${siteUrl()}/.netlify/functions/re-engage-unsubscribe?id=${itemId}&t=${signItem(itemId)}`; }
