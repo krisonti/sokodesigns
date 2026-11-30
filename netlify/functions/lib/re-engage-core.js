@@ -220,7 +220,7 @@ function renderEmail(lead, email, n) {
     </div>
     <div style="font-family:Arial,sans-serif;font-size:11px;color:#8A877F;padding:16px 26px;line-height:1.6">
       You're getting this because you asked SOKO Designs about a casita or ADU. Cost and rent figures are illustrative market estimates, not financial advice; ADU eligibility is subject to city rules and parcel review.
-      <br>SOKO Designs · Phoenix, AZ · 602-878-8087 · Construction by SOKO Development LLC, Arizona ROC 369315 · <a href="${unsub}" style="color:#8A877F">Unsubscribe</a>
+      <br>SOKO Designs · Phoenix, AZ · 480-660-3133 · Construction by SOKO Development LLC, Arizona ROC 369315 · <a href="${unsub}" style="color:#8A877F">Unsubscribe</a>
     </div>
   </div></body></html>`;
 }

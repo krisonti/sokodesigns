@@ -5,13 +5,15 @@
 // Set  draft: true  on any email you have NOT finished yet — the sender skips it until you remove the flag.
 //
 // Grounding facts used throughout (keep in sync with sokodevelopmentaz.com/adus):
-//   Models: ~400 sf Studio Casita · ~600 sf One-Bedroom · ~800 sf Two-Level (1 bed)
+//   Models: ~400 sf Studio Casita · ~600 sf One-Bedroom  (emails feature only these two; the site shows the full lineup, with more models coming — never say "our two models")
 //   Turnkey build investment: $99,000–$149,000 · Typical long-term rent: $1,450–$1,800/mo
+//   PLANS: pre-designed, but NOT permit-ready and NOT pre-approved by any city (Phoenix pre-approval is planned, not done).
+//          Never write "permit-ready", "pre-approved", "engineered", or imply the plans have already been through city review.
 //   AZ law: HB 2720 / HB 2928 — ADUs allowed by right on most single-family lots in larger cities
-//   Phone: 602-878-8087 · Book a call: https://calendly.com/kris-sokodesigns/30min
+//   Phone: 480-660-3133 · Book a call: https://calendly.com/kris-sokodesigns/30min
 
 const BOOK_URL = "https://calendly.com/kris-sokodesigns/30min";
-const PHONE = "602-878-8087";
+const PHONE = "480-660-3133";
 const QUALIFY_URL = "https://sokodevelopmentaz.com/adus";
 
 const btn = (text, href = BOOK_URL) =>
@@ -28,17 +30,16 @@ const EMAILS = [
 <p>When we talk to homeowners about a casita or ADU, the first thing most of them say is some version of: <em>"I looked into it, but it was way more than I expected."</em></p>
 <p>Usually what they found was a custom-architect, blank-page project. Those can run $250,000 and up, and most of that money goes to design time, revisions, and a permit process that starts from zero.</p>
 <h3>Where the cost actually lands</h3>
-<p>Our three pre-designed, permit-ready models are built for Phoenix-area lots:</p>
+<p>Two of our pre-designed models fit most Phoenix-area lots:</p>
 <ul>
   <li><strong>~400 sq ft Studio Casita</strong> &mdash; guest suite, office, or short-stay rental</li>
   <li><strong>~600 sq ft One-Bedroom</strong> &mdash; true separate bedroom, ideal long-term rental</li>
-  <li><strong>~800 sq ft Two-Level</strong> &mdash; maximizes a tight footprint</li>
 </ul>
-<p>Turnkey, meaning design, permits, and construction under one contract, these typically land between <strong>$99,000 and $149,000</strong>. Not a shell. Not "plus site work." The finished unit.</p>
-<h3>The two things that swing the number</h3>
+<p>Turnkey means design, permits, and construction under one contract, and most of these land between <strong>$99,000 and $149,000</strong>. That is a finished, move-in-ready casita with a kitchen, a bath, and the keys in your hand. It is not a shell you still have to finish out.</p>
+<h3>What decides where you land in that range</h3>
 <p>1. <strong>Utility runs.</strong> How far the unit sits from your existing water, sewer, and electrical. Closer is cheaper.<br>
 2. <strong>Site conditions.</strong> Slope, existing structures to remove, HOA design review.</p>
-<p>Both are things we can read off a site visit in about 30 minutes, which is why we always start there before quoting a firm number.</p>
+<p>We can read both off a site visit in about 30 minutes. That is why we start there, so the number you get is a firm one and not a guess.</p>
 <p>Over the next few months I'll send an occasional note on the questions we hear most: permits, financing, whether your yard is big enough, and what you can actually do with one of these. No pressure. If it's ever useful to talk, my calendar is below.</p>
 ${btn("Book a free 30-minute call")}
 ${sig}`,
@@ -54,7 +55,7 @@ ${sig}`,
 <h3>Week 0 &mdash; The site visit</h3>
 <p>We measure the yard, locate the water, sewer, and electrical, check setbacks, and confirm the lot is eligible under Arizona's ADU law. You get a firm proposal within a few days, not a "starting at" number.</p>
 <h3>Weeks 1&ndash;4 &mdash; Design, adapted to your lot</h3>
-<p>Because we start from a permit-ready plan set, this stage is about placement, orientation, and finish selections, not months of drawing from scratch. You choose the exterior look, flooring, cabinets, and fixtures from curated packages.</p>
+<p>Because we start from a floor plan that is already designed, this stage is about placement, orientation, and finish selections, not months of drawing from scratch. Then we prepare the permit drawings for your lot and your city. You choose the exterior look, flooring, cabinets, and fixtures from curated packages.</p>
 <h3>Permitting</h3>
 <p>We submit, respond to city comments, and handle the back-and-forth. You don't visit a counter or decode a correction letter. Timelines vary by city, and we'll tell you the realistic window for yours.</p>
 <h3>Construction</h3>
@@ -116,12 +117,12 @@ ${sig}`,
 <h3>What the checklist looks like</h3>
 <ul>
   <li><strong>Setbacks</strong> &mdash; how far the unit sits from your property lines</li>
-  <li><strong>Size</strong> &mdash; each city sets a maximum, and all three of our models are designed to fit under the common caps</li>
-  <li><strong>Height</strong> &mdash; usually not an issue for single-story; we design the Two-Level to comply</li>
+  <li><strong>Size</strong> &mdash; each city sets a maximum, and the Studio and the One-Bedroom are both designed to fit under the common caps</li>
+  <li><strong>Height</strong> &mdash; rarely an issue, since the Studio and the One-Bedroom are both single-story</li>
   <li><strong>Utilities</strong> &mdash; how the unit ties into water, sewer, and power</li>
 </ul>
 <h3>What we do about it</h3>
-<p>We prepare the drawings, submit them, and answer every city comment ourselves. Because our plans are already built to these standards, the review is usually about your specific lot, not the design. You never visit the permit counter.</p>
+<p>We prepare the drawings, submit them, and answer every city comment ourselves. Permit plans are what our design team does every day, so we know what reviewers look for and we build it into the drawings before they go in. You never visit the permit counter.</p>
 <h3>One honest caveat</h3>
 <p><strong>HOAs</strong> are separate from the city. Most allow ADUs but require a design review. We read your CC&amp;Rs up front so there are no surprises.</p>
 ${btn("Check if my lot qualifies", QUALIFY_URL)}
@@ -156,12 +157,12 @@ ${sig}`,
     body: `
 <p>This is the single most common reason people rule themselves out, and it's usually wrong.</p>
 <h3>How much space a casita really takes</h3>
-<p>Our ~400 sq ft Studio Casita has a footprint about the size of a two-car garage. Our ~800 sq ft Two-Level stacks its space, so it uses roughly the same footprint as the studio. If you can picture parking two cars side by side in your backyard, you very likely have room.</p>
+<p>Our ~400 sq ft Studio Casita has a footprint about the size of a two-car garage. Our ~600 sq ft One-Bedroom is closer to a three-car garage. If you can picture parking two or three cars side by side in your backyard, you very likely have room.</p>
 <h3>What actually limits placement</h3>
 <p>It's rarely total square footage. It's the setbacks (distance from property lines), plus anything already in the way: a pool, a big tree, a shed, or a septic field on county lots. Those are what we look at on a site visit.</p>
 <h3>Tricks for tight lots</h3>
 <ul>
-  <li><strong>Go up.</strong> The Two-Level gets 800 sq ft of living space out of a studio-sized footprint.</li>
+  <li><strong>Size down.</strong> The Studio fits in spots where the One-Bedroom won't, and it still has a full bath and kitchenette.</li>
   <li><strong>Use the side yard.</strong> Many Phoenix ranch lots have a wide, unused side yard that's ideal.</li>
   <li><strong>Replace, don't add.</strong> An old shed, carport, or detached garage can often be removed and the casita placed on that spot.</li>
   <li><strong>Attached vs. detached.</strong> An attached unit shares a wall with the house and needs less yard.</li>
@@ -197,9 +198,9 @@ ${sig}`,
     body: `
 <p>A little peek behind the curtain at why our projects move the way they do.</p>
 <h3>We don't start from a blank page</h3>
-<p>Each of our three models is a complete, engineered, permit-ready plan set. Structural, electrical, plumbing, energy calcs: done. When you pick a model, the design work left is adapting it to <em>your</em> lot: where it sits, which way it faces, what the exterior looks like, and your finishes. That's weeks, not months.</p>
-<h3>We've already had the conversation with the city</h3>
-<p>Because the same plans go through review again and again, we know what each city's plan checkers ask for and we submit it up front. Fewer comment rounds means fewer weeks waiting.</p>
+<p>Each of our models starts as a finished design. The floor plan, the layout, and the look are already worked out. When you pick one, we adapt it to <em>your</em> lot: where it sits, which way it faces, what the exterior looks like, and your finishes. Then we complete the permit drawings for your city. You skip the months a custom project spends deciding what to build.</p>
+<h3>Permit plans are our day job</h3>
+<p>SOKO Designs prepares permit plans for projects across the Valley, so we know what each city's plan reviewers ask for and we put it in the first submittal. Fewer comment rounds means fewer weeks waiting.</p>
 <h3>Design and build are the same team</h3>
 <p>When the designer and the builder are two different companies, every question becomes an email chain. Ours sit in the same room. A question on site gets answered the same day.</p>
 <h3>We order long-lead items early</h3>
@@ -212,19 +213,17 @@ ${sig}`,
 
   // ---------------------------------- 10 ----------------------------------
   {
-    subject: "Which casita fits your yard? (a quick look at all three)",
-    preview: "Studio, One-Bedroom, or Two-Level. Here's how people choose.",
+    subject: "Studio or One-Bedroom? How people pick their casita",
+    preview: "Two casitas, two very different jobs. Here's how people choose.",
     body: `
-<p>A quick guide to our three models and who tends to pick each one.</p>
+<p>A quick guide to the two casitas people ask us about most, and who tends to pick each one.</p>
 <h3>The Studio Casita &mdash; ~400 sq ft</h3>
 <p>Open plan with a kitchenette and full bath. The footprint of a two-car garage. Owners choose this for a home office, a guest suite, a short-stay rental, or an adult child's first place. Lowest cost, fastest build, fits the most lots.</p>
 <h3>The One-Bedroom &mdash; ~600 sq ft</h3>
 <p>A true separate bedroom, full kitchen, full bath, and a living area that feels like a real apartment. This is the workhorse long-term rental and the most popular choice for family members moving in. The extra room is what makes it rentable at the top of the $1,450&ndash;$1,800 range.</p>
-<h3>The Two-Level &mdash; ~800 sq ft</h3>
-<p>Living, kitchen, and bath downstairs, bedroom upstairs. Uses roughly the same footprint as the Studio but gets you the most living space. The answer for tight lots and for owners who want the unit to feel like a small house.</p>
 <h3>Making it yours</h3>
-<p>Every model comes with a choice of exterior styles that match Phoenix-area neighborhoods. Inside, you pick from curated finish packages for flooring, cabinets, counters, and fixtures. You get real choices without the blank-page paralysis.</p>
-<p>Renderings of all three are on our site, and we're happy to walk you through them on a call.</p>
+<p>Both models come with a choice of exterior styles that match Phoenix-area neighborhoods. Inside, you pick from curated finish packages for flooring, cabinets, counters, and fixtures. You get real choices without the blank-page paralysis.</p>
+<p>Renderings of both, along with the rest of our lineup, are on our site, and we're happy to walk you through them on a call.</p>
 ${btn("See the models", QUALIFY_URL)}
 ${sig}`,
   },

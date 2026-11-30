@@ -10,7 +10,7 @@ exports.handler = async function (event) {
 
   try {
     await unsubscribe(id);
-    return page(200, "You're unsubscribed.", "You won't get any more emails from this series. If you ever want to talk casitas, we're at 602-878-8087.");
+    return page(200, "You're unsubscribed.", "You won't get any more emails from this series. If you ever want to talk casitas, we're at 480-660-3133.");
   } catch (err) {
     console.error("Unsubscribe failed:", err);
     return page(500, "Something went wrong.", "Please reply to the email with \"unsubscribe\" and we'll remove you by hand.");
