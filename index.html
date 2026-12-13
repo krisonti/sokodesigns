@@ -438,7 +438,7 @@
     <div class="sec-head reveal">
       <div class="eyebrow">Featured work</div>
       <h2>Plans that get built.</h2>
-      <p>Real SOKO projects across the Valley. Pick a category, then click any project to browse its renders and floor plans.</p>
+      <p>Real SOKO projects across the Valley — custom homes, ADUs and casitas, additions and tenant improvements in Phoenix, Scottsdale, Paradise Valley, Mesa, Gilbert, Chandler and Prescott. We draw the plans and run the permits; most are built by the owner’s general contractor. Pick a category, then click any project to browse its renders and floor plans.</p>
     </div>
     <div class="cat-grid" id="cat-grid"></div>
     <div style="text-align:center;margin-top:34px"><a class="btn btn-teal" href="#start">Start your project &rarr;</a></div>
@@ -464,57 +464,83 @@
 <script>
 (function(){
   const CATEGORIES = [
-    { title:"Custom Homes & New Builds", cover:"images/work/4215/exterior.jpg", projects:[
-      { title:"4215 N 42nd", meta:"Custom Home · Phoenix", dir:"images/work/4215/", imgs:[
+    { title:"Custom Homes & New Builds", cover:"images/work/arcadia-residence/exterior.jpg", projects:[
+      { title:"Arcadia Residence", meta:"Custom Home · vaulted great room, resort pool · Phoenix", dir:"images/work/arcadia-residence/", imgs:[
         ["exterior.jpg","Exterior facade"],["aerial.jpg","Aerial view"],["backyard.jpg","Backyard"],
         ["main-area.jpg","Main living area"],["kitchen.jpg","Kitchen"],["family-room.jpg","Family room"],
         ["master-suite.jpg","Master suite"],["guest-bedroom.jpg","Guest bedroom"] ] },
-        { title:"4008 N 34th", meta:"Arcadia Lite Modern · Phoenix", dir:"images/work/4008-n-34th/", imgs:[
+        { title:"Arcadia Modern Farmhouse", meta:"New Build · dark gables, brass-and-walnut kitchen · Phoenix", dir:"images/work/arcadia-modern-farmhouse/", imgs:[
           ["front.jpg","Front elevation at dusk"],["aerial.jpg","Aerial view"],
           ["pool.jpg","Pool and covered patio"],["kitchen.jpg","Kitchen"],
           ["kitchen-island.jpg","Kitchen island and pantry wall"],["primary-bath.jpg","Primary bath"] ] },
-        { title:"4002 N 34th", meta:"Arcadia Lite Modern · Phoenix", dir:"images/work/4002-n-34th/", imgs:[
+        { title:"Arcadia Contemporary", meta:"New Build · two-story stone fireplace, sculptural tub · Phoenix", dir:"images/work/arcadia-contemporary/", imgs:[
           ["front.jpg","Front elevation"],["street-view.jpg","Street approach"],
           ["pool.jpg","Pool and covered patio at dusk"],["kitchen.jpg","Kitchen"],
           ["living-room.jpg","Living room and fireplace"],["primary-bath.jpg","Primary bath"] ] },
-        { title:"South Mountain", meta:"Custom Home · Phoenix", dir:"images/work/south-mountain/", imgs:[
+        { title:"South Mountain Residence", meta:"Custom Home · hillside corner lot, three-car garage · Phoenix", dir:"images/work/south-mountain/", imgs:[
           ["front.jpg","Front elevation — design rendering"],
           ["aerial-street.jpg","Elevated street view — design rendering"],
           ["side.jpg","Side elevation — design rendering"],
           ["entry.jpg","Entry and garage approach — design rendering"] ] },
-        { title:"4450 N 39th", meta:"Modern New Build · Camelback Corridor", dir:"images/work/4450-n-39th/", imgs:[
+        { title:"Camelback Corridor Residence", meta:"New Build · black-clad desert modern · Phoenix", dir:"images/work/camelback-corridor/", imgs:[
           ["front.jpg","Front elevation — design rendering"],
           ["backyard.jpg","Backyard and covered patio — design rendering"],
           ["aerial.jpg","Aerial view — design rendering"] ] },
-        { title:"Prescott Pines", meta:"Mountain Custom Home · Prescott", dir:"images/work/prescott-pines/", imgs:[
+        { title:"Prescott Pines", meta:"Mountain Custom Home · timber and stone in the pines · Prescott", dir:"images/work/prescott-pines/", imgs:[
           ["front.jpg","Front elevation — design rendering"],
           ["aerial.jpg","Aerial view — design rendering"],
           ["entry.jpg","Entry and garage — design rendering"],
           ["side.jpg","Side elevation — design rendering"] ] }
     ]},
     { title:"ADUs & Casitas", cover:"/adu/ADU1%20Assets/Studio/Casita%20-%20Front%20View_web.jpg", projects:[
-      { title:"Studio Casita", meta:"~400 sq ft · with floor plan", dir:"", imgs:[
+      { title:"Studio Casita", meta:"ADU · ~400 sq ft, full kitchen and bath · with floor plan", dir:"", imgs:[
         ["/adu/ADU1%20Assets/Studio/Casita%20-%20Front%20View_web.jpg","Exterior"],
         ["/adu/ADU1%20Assets/Studio/Casita%20-%20Living%20Room_web.jpg","Living room"],
         ["/adu/ADU1%20Assets/Studio/Casita%20-%20Kitchen_web.jpg","Kitchen"],
         ["/adu/ADU1%20Assets/Studio/Casita%20-%20Sleeping%20Area_web.jpg","Sleeping area"],
         ["/adu/ADU1%20Assets/Studio/Casita%20-%20Floor%20Plan_web.jpg","Floor plan"] ] },
-      { title:"One-Bedroom", meta:"~600 sq ft", dir:"", imgs:[
+      { title:"One-Bedroom", meta:"ADU · ~600 sq ft, true separate bedroom", dir:"", imgs:[
         ["/adu/ADU1%20Assets/1%20Bedroom%20600sf/EXTERIOR%201%20(2)_web.jpg","Exterior"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20600sf/EXTERIOR%202_web.jpg","Exterior (rear)"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20600sf/MAIN%20AREA%202%20(1)_web.jpg","Main area"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20600sf/BEDROOM_web.jpg","Bedroom"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20600sf/LAUNDRY%20(1)_web.jpg","Laundry"] ] },
-      { title:"Two-Level", meta:"~800 sq ft · with floor plans", dir:"", imgs:[
+      { title:"Two-Level", meta:"ADU · ~800 sq ft on a tight footprint · with floor plans", dir:"", imgs:[
         ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/03%20EXTERIOR%201_web.jpg","Exterior"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/LIVING%20AREA_web.jpg","Living area"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/07%20KITCHEN_web.jpg","Kitchen"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/06%20BEDROOM_web.jpg","Bedroom"],
         ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/01%20GROUND%20FLOOR%20LAYOUT_web.jpg","Ground floor plan"],
-        ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/02%20SECOND%20FLOOR%20LAYOUT_web.jpg","Second floor plan"] ] }
+        ["/adu/ADU1%20Assets/1%20Bedroom%20800sf/02%20SECOND%20FLOOR%20LAYOUT_web.jpg","Second floor plan"] ] },
+        { title:"Desert Modern", meta:"ADU · open plan, glass wall to the yard", dir:"", imgs:[
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Elevation_web.jpg","Exterior elevation"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Living_web.jpg","Living area"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20East%20Wall_web.jpg","East wall and glass to the yard"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Kitchen_web.jpg","Kitchen"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Charcoal%20Oak%20Kitchen_web.jpg","Kitchen — charcoal and oak option"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Charcoal%20Oak%20L-Shaped%20Kitchen_web.jpg","Kitchen — L-shaped layout option"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Dining_web.jpg","Dining"],["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Bedroom_web.jpg","Bedroom"],
+          ["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Bathroom_web.jpg","Bathroom"],["/adu/ADU1%20Assets/Desert%20Modern/Desert%20Modern%20-%20Hallway_web.jpg","Hallway"] ] },
+        { title:"Garage Suite", meta:"ADU · showroom garage + entertainment lounge · Scottsdale", dir:"", imgs:[
+          ["/adu/ADU1%20Assets/Garage%20Suite/Exterior%201_web.jpg","Exterior"],
+          ["/adu/ADU1%20Assets/Garage%20Suite/Cabinets_web.jpg","Showroom garage and display cabinetry"],
+          ["/adu/ADU1%20Assets/Garage%20Suite/Exterior%202_web.jpg","Covered patio and lounge"],
+          ["/adu/ADU1%20Assets/Garage%20Suite/Lounge%20area_web.jpg","Entertainment lounge"],
+          ["/adu/ADU1%20Assets/Garage%20Suite/FLOOR%20LAYOUT_web.jpg","Floor layout"] ] },
+        { title:"Paradise Valley Casita", meta:"Guest House · arched windows, white-oak millwork · Paradise Valley", dir:"images/work/paradise-valley-casita/", imgs:[
+          ["exterior.jpg","Exterior and covered patio — design rendering"],
+          ["side-elevation.jpg","South elevation — design rendering"],
+          ["great-room-kitchen.jpg","Great room and kitchen — design rendering"],
+          ["great-room.jpg","Great room — design rendering"],
+          ["living-area.jpg","Living area and built-ins — design rendering"],
+          ["master-suite.jpg","Master suite — design rendering"],
+          ["bath-suite.jpg","Master bath — design rendering"],
+          ["guest-bath.jpg","Guest bath — design rendering"],
+          ["closet-laundry.jpg","Walk-in closet and laundry — design rendering"],
+          ["hallway.jpg","Hallway — design rendering"] ] }
     ]},
     { title:"Additions & Remodels", cover:"images/work/indianola/front-yard.jpg", projects:[
-      { title:"Indianola", meta:"Whole-Home Addition · Phoenix", dir:"images/work/indianola/", imgs:[
+      { title:"Indianola", meta:"Design, Permits & Build · whole-home addition · Phoenix", dir:"images/work/indianola/", imgs:[
         ["front-yard.jpg","Front elevation — design rendering"],
         ["rear-landscape.jpg","Rear yard landscape at dusk — design rendering"],
         ["back-yard.jpg","Back yard"],["back-patio.jpg","Rear patio off the great room"],
@@ -531,7 +557,7 @@
       { title:"Cocky Rooster", meta:"Restaurant TI · 275 W Fillmore, Phoenix", dir:"images/work/ti/cocky-rooster/", imgs:[
         ["concept-black.jpg","Service counter — design rendering"],
         ["concept-navy.jpg","Alternate color scheme — design rendering"] ] },
-      { title:"DMND KUTZ", meta:"Barbershop TI · Surprise, Buckeye &amp; Phoenix", dir:"images/work/ti/dmnd-kutz/", imgs:[
+      { title:"DMND KUTZ", meta:"Barbershop TI · Surprise, Buckeye & Phoenix", dir:"images/work/ti/dmnd-kutz/", imgs:[
         ["floor.jpg","Barbershop floor and stations"],["interior-sign.jpg","Illuminated interior signage"],
         ["exterior-sign.jpg","Exterior storefront signage"] ] }
     ]}
