@@ -124,6 +124,11 @@
   .pstep .num{font-family:"Cormorant Garamond",serif; font-size:34px; font-weight:700; color:var(--teal)}
   .pstep h3{font-size:20px; margin:6px 0 4px; font-weight:600}
   .pstep p{font-size:14px; color:var(--ink-soft)}
+  .pstep-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; min-height:58px; margin-bottom:10px}
+  .pstep .num::after{content:""; display:block; width:26px; height:2px; background:var(--teal); opacity:.5; margin-top:7px}
+  .picon{width:54px; height:54px; flex:0 0 auto; margin-top:-4px; color:var(--teal); fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+  .pstep.is-final{background:var(--teal-tint)}
+  @media(max-width:600px){ .picon{width:42px; height:42px} .pstep-top{min-height:46px} }
   @media(max-width:820px){ .proc-rail{grid-template-columns:1fr 1fr} .pstep:nth-child(2n){border-right:none} }
 
   /* WHO WE SERVE detail */
@@ -588,14 +593,14 @@
       <p>A clear path, run by one team — so you always know what's happening and what's next.</p>
     </div>
     <div class="proc-rail">
-      <div class="pstep reveal"><div class="num">1</div><h3>Site Visit</h3><p>We visit within 48 hours to scope the project on the ground.</p></div>
-      <div class="pstep reveal"><div class="num">2</div><h3>Bid &amp; Contract</h3><p>A clear scope and price — no surprises.</p></div>
-      <div class="pstep reveal"><div class="num">3</div><h3>Drafting</h3><p>We draft the plans your project needs.</p></div>
-      <div class="pstep reveal"><div class="num">4</div><h3>Client Review</h3><p>You review and we refine until it's right.</p></div>
-      <div class="pstep reveal"><div class="num">5</div><h3>Engineering</h3><p>Structural and trade engineering as required.</p></div>
-      <div class="pstep reveal"><div class="num">6</div><h3>Permit Submission</h3><p>We submit to the city on your behalf.</p></div>
-      <div class="pstep reveal"><div class="num">7</div><h3>City Corrections</h3><p>We handle comments and resubmittals.</p></div>
-      <div class="pstep reveal"><div class="num">8</div><h3>Approval</h3><p>Permit in hand — ready to build.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">01</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="17" y="7" width="14" height="10" rx="2"/><circle cx="24" cy="12" r="2.2"/><path d="M24 17v3M24 20 13 39M24 20l11 19M24 20v19"/><path d="M6 41h36" stroke-dasharray="3 3"/></svg></div><h3>Site Visit</h3><p>We visit within 48 hours to scope the project on the ground.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">02</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 6h16l8 8v19H11z"/><path d="M27 6v8h8"/><path d="M16 18h12M16 23h9"/><path d="M15 29c1.6-2.6 3.2 2.6 4.8 0s3.2 2.6 4.8 0"/><path d="M29 38.5l9.5-9.5 3.5 3.5-9.5 9.5-4.8 1.3z"/></svg></div><h3>Bid &amp; Contract</h3><p>A clear scope and price — no surprises.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">03</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9h24v30H16z"/><path d="M16 9c-3.2 0-5.2 1.6-5.2 4.2S12.8 17.4 16 17.4M16 39c-3.2 0-5.2-1.6-5.2-4.2"/><path d="M21 15h14v18H21z"/><path d="M21 24h7M28 15v9M28 28h7"/></svg></div><h3>Drafting</h3><p>We draft the plans your project needs.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">04</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 13h22v15H12z"/><path d="M9 32h28l-2.4-4H11.4z"/><path d="M17 17h5v5h-5zM23.5 19.5H29M17 25h11"/><path d="M31 5h11v7.5h-5.5L33 16v-3.5h-2z"/></svg></div><h3>Client Review</h3><p>You review and we refine until it's right.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">05</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 30a14 14 0 0 1 28 0"/><path d="M18.5 30V18.5a5.5 5.5 0 0 1 11 0V30"/><path d="M5 30h38"/><path d="M5 30c0 1.8 1.2 3 3 3M43 30c0 1.8-1.2 3-3 3"/><path d="M8 33h32"/></svg></div><h3>Engineering</h3><p>Structural and trade engineering as required.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">06</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 20 24 10.5 40 20z"/><path d="M13 20v14M20 20v14M28 20v14M35 20v14"/><path d="M9 34h30M6 39.5h36"/><path d="M24 10.5V4M24 4.5h6.5v4.5H24"/></svg></div><h3>Permit Submission</h3><p>We submit to the city on your behalf.</p></div>
+      <div class="pstep reveal"><div class="pstep-top"><div class="num">07</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 8h22v24H9z"/><path d="M12.5 15.5 15 18l4.5-4.5M23 17h5"/><path d="M12.5 24.5 15 27l4.5-4.5M23 26h5"/><path d="M41 33.5a7.5 7.5 0 1 1-2.6-5.7"/><path d="M38.8 22.5v5.8H33"/></svg></div><h3>City Corrections</h3><p>We handle comments and resubmittals.</p></div>
+      <div class="pstep reveal is-final"><div class="pstep-top"><div class="num">08</div><svg class="picon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 6h16l8 8v16H11z"/><path d="M27 6v8h8"/><path d="M16 18h12M16 23h9"/><circle cx="33.5" cy="33.5" r="8.5" fill="currentColor" stroke="none"/><path d="M29.8 33.6 32.6 36.4 37.4 30.8" stroke="#fff" stroke-width="2.2"/></svg></div><h3>Approval</h3><p>Permit in hand — ready to build.</p></div>
     </div>
   </div>
 </section>
