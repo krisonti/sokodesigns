@@ -15,6 +15,8 @@
 // The function degrades gracefully: if the AI/email keys aren't set yet, the lead is
 // still captured in Monday and the page still shows the visitor their instant result.
 
+const { sign } = require("./lib/adu-lead-token");
+
 const MONDAY_API_URL = "https://api.monday.com/v2";
 const DEFAULT_BOARD_ID = "18416938131"; // ADU Investor Leads board
 const CLAUDE_MODEL = "claude-sonnet-5";
@@ -51,12 +53,13 @@ exports.handler = async function (event) {
   }
 
   // ---- 1. Capture the lead in Monday (highest priority) ----
-  let mondayOk = false;
+  let itemId = null;
   try {
-    mondayOk = await createMondayLead({ name, email, phone, address, city, variant, leadSource, sitePage });
+    itemId = await createMondayLead({ name, email, phone, address, city, variant, leadSource, sitePage });
   } catch (err) {
     console.error("Monday capture failed:", err);
   }
+  const mondayOk = !!itemId;
 
   // ---- 2 + 3. Generate the report and email it (best-effort) ----
   let reportSent = false;
@@ -79,7 +82,9 @@ exports.handler = async function (event) {
   if (debug.reportErr || debug.emailErr || debug.exception) console.error("qualify debug:", JSON.stringify(debug));
 
   // Always return success to the page if we at least captured the lead.
-  return json(200, { ok: mondayOk || reportSent, mondayOk, reportSent });
+  // "lead" lets the page attach a visit request or a design to this same Monday item (adu-next.js).
+  const lead = mondayOk ? { id: String(itemId), sig: sign(itemId, email) } : null;
+  return json(200, { ok: mondayOk || reportSent, mondayOk, reportSent, lead });
 };
 
 /* ---------------- Monday ---------------- */
@@ -132,7 +137,7 @@ async function createMondayLead({ name, email, phone, address, city, variant, le
   const itemId = createJson?.data?.create_item?.id;
   if (!itemId) { console.error("Monday create_item error:", JSON.stringify(createJson.errors || createJson)); return false; }
 
-  return true;
+  return itemId;
 }
 
 /* ---------------- Claude report ---------------- */
