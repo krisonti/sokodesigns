@@ -34,7 +34,7 @@ exports.handler = async function (event) {
     lines = ["🏠 SITE VISIT REQUESTED: PENDING YOUR TIME APPROVAL", `Day: ${day}`, `Time: ${window}`, note ? `Note: ${note}` : null, "", ...who, "",
       "They were told this time is NOT confirmed until SOKO contacts them. Reply to the customer to confirm or offer another time."];
     customer = {
-      subject: "Your site visit request: pending time approval",
+      subject: "Your free site visit request: pending time approval",
       html: `<p>Hi ${esc(first)},</p><p>Thanks for asking us out to see your property. Here is the time you requested:</p>
         <p style="background:#F0F4F4;padding:14px 18px;border-left:3px solid #4A7C7E"><strong>${esc(day)}</strong><br>${esc(window)}<br>${esc(address)}</p>
         <p><strong>Pending time approval.</strong> This time isn't confirmed yet. We need to make sure it fits our schedule, and we'll contact you to confirm it or offer the closest time we have.</p>
