@@ -53,7 +53,7 @@ exports.handler = async function (event) {
     customer = {
       subject: "Your ADU design from SOKO Development",
       html: `<p>Hi ${esc(first)},</p><p>Here is the space you designed.${picture ? " Your picture is attached." : ""}</p>
-        <table style="border-collapse:collapse;width:100%">${picks.map(([k, v]) => `<tr><td style="padding:7px 10px 7px 0;color:#5A6B6B;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:7px 0">${esc(v)}</td></tr>`).join("")}</table>
+        <table style="border-collapse:collapse;width:100%">${picks.map(([k, v]) => `<tr><td style="padding:7px 10px 7px 0;color:#5A6B6B;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:7px 0">${linked(esc(v))}</td></tr>`).join("")}</table>
         <p>This is a concept to start the conversation, not a construction drawing. Size, layout and price are confirmed for your lot during design.</p>
         <p>Want to go through it together? <a href="https://calendly.com/kris-sokodesigns/30min">Book a call</a> or call ${PHONE}.</p>`,
     };
@@ -62,7 +62,7 @@ exports.handler = async function (event) {
   const text = lines.filter((l) => l !== null).join("\n");
   const [noted, told] = await Promise.all([
     addNote(id, text, picture).catch((e) => { console.error("Monday note failed:", e.message); return false; }),
-    send({ to: process.env.LEAD_NOTIFY_EMAIL || NOTIFY, subject, html: `<p>${esc(text).replace(/\n/g, "<br>")}</p>`, picture, replyTo: email }),
+    send({ to: process.env.LEAD_NOTIFY_EMAIL || NOTIFY, subject, html: `<p>${linked(esc(text)).replace(/\n/g, "<br>")}</p>`, picture, replyTo: email }),
   ]);
   // Only tell the customer it worked if SOKO actually received it somewhere.
   if (!noted && !told) return json(502, { error: `We couldn't send that. Please call ${PHONE}.` });
@@ -129,6 +129,8 @@ function jpeg(s) {
   const b = Buffer.from(m[1], "base64");
   return b[0] === 0xff && b[1] === 0xd8 ? b : null;
 }
+// Only our own design links become clickable.
+function linked(s) { return s.replace(/https:\/\/sokodevelopmentaz\.com\/design-your-adu#d=[0-9a-z]+/g, (u) => `<a href="${u}">${u}</a>`); }
 function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n); }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function json(statusCode, obj) { return { statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj) }; }
